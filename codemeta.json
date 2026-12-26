@@ -3,7 +3,7 @@
   "@type": "SoftwareSourceCode",
   "name": "Behavioral Canarying for Prompt Injection: Powerless Model Probes with Explicit Coverage Semantics",
   "description": "Archival package for the Zenodo technical note describing behavioral canarying, a pre-execution prompt-injection sensing architecture that separates routing disposition from inspection coverage. This repository packages the paper and its citation/discovery metadata; the reference implementation is the separate Little Canary repository.",
-  "identifier": "https://doi.org/10.5281/zenodo.21818564",
+  "identifier": "https://doi.org/10.5281/zenodo.21820059",
   "codeRepository": "https://github.com/hermes-labs-ai/behavioral-canarying",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "version": "1.0.1",
@@ -29,6 +29,8 @@
   "relatedLink": [
     "https://hermes-labs.ai/research/behavioral-canarying",
     "https://github.com/hermes-labs-ai/little-canary",
-    "https://github.com/hermes-labs-ai/hermes-publications/tree/main/papers/behavioral-canarying"
+    "https://github.com/hermes-labs-ai/hermes-publications/tree/main/papers/behavioral-canarying",
+    "https://doi.org/10.5281/zenodo.21818564",
+    "https://github.com/hermes-labs-ai/research-playground/blob/22a00128633538ecdbf8b2bd55e046de1e836013/notebooks/canary.ipynb"
   ]
 }

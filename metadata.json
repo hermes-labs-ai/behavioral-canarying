@@ -37,6 +37,18 @@
     "@type": "MediaObject",
     "encodingFormat": "application/pdf",
     "name": "behavioral-canarying-technical-note-v1.0.1.pdf",
-    "sha256": "971141ba281f8537f5fa24e1906be4a1380a739de9cb75a62ccb0d2c538a68f7"
+    "sha256": "971141ba281f8537f5fa24e1906be4a1380a739de9cb75a62ccb0d2c538a68f7",
+    "contentUrl": "https://hermes-labs.ai/papers/behavioral-canarying-technical-note-v1.0.1.pdf"
+  },
+  "url": "https://hermes-labs.ai/research/behavioral-canarying",
+  "version": "1.0.1",
+  "isPartOf": {
+    "@type": "CreativeWork",
+    "@id": "https://doi.org/10.5281/zenodo.21818564"
+  },
+  "subjectOf": {
+    "@type": "LearningResource",
+    "url": "https://github.com/hermes-labs-ai/research-playground/blob/22a00128633538ecdbf8b2bd55e046de1e836013/notebooks/canary.ipynb",
+    "learningResourceType": "Interactive notebook"
   }
 }

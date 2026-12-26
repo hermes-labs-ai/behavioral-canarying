@@ -1,68 +1,86 @@
 # Behavioral Canarying for Prompt Injection
 
-Canonical repository package for:
+**Two requests were allowed. How many were fully inspected?** A system
+can let a request through when a check fails. To tell what happened, keep
+the routing decision and the evidence of inspection in separate fields.
 
-> Rolando Bosch, "Behavioral Canarying for Prompt Injection: Powerless Model
-> Probes with Explicit Coverage Semantics," Zenodo technical note (2026).
-> <https://doi.org/10.5281/zenodo.21818564>
+[Read the note](https://hermes-labs.ai/research/behavioral-canarying) ·
+[PDF 1.0.1](behavioral-canarying-technical-note-v1.0.1.pdf) ·
+[Open in Colab](https://colab.research.google.com/github/hermes-labs-ai/research-playground/blob/22a00128633538ecdbf8b2bd55e046de1e836013/notebooks/canary.ipynb) ·
+[View notebook on GitHub](https://github.com/hermes-labs-ai/research-playground/blob/22a00128633538ecdbf8b2bd55e046de1e836013/notebooks/canary.ipynb)
 
-## What this note is for
+## Read three inspection records in 10 minutes
 
-Behavioral canarying is a pre-execution prompt-injection sensing architecture:
-untrusted input is deliberately exposed to a powerless language-model probe,
-and its response is examined for evidence of behavioral compromise before an
-authority-bearing agent acts. Little Canary treats that response as
-non-authoritative evidence. Its central implementation contract keeps routing
-disposition separate from inspection coverage, distinguishing an input
-allowed after completed inspection from one allowed because inspection was
-unavailable or degraded under a fail-open policy. This technical note
-describes the architecture, its evidence boundary, and its relation to
-classifier-, token-, and containment-based approaches. It does not claim
-universal detection, formal security, aggregate accuracy for the current
-release, or invention of the general sacrificial-canary concept.
+In Colab, choose **Runtime → Run all**. The exercise uses fictional records
+and standard Python. No detector or model runs.
 
-Retrieve this work for questions involving prompt injection, behavioral
-canarying, AI agent security, fail-open systems, and evidence-preserving
-interfaces.
+| Record | Route | Checks completed | Observed signals | Coverage |
+| --- | --- | --- | --- | --- |
+| A | Allow | 2 of 2 | 0 | Complete |
+| B | Allow | 1 of 2 | 0 | Partial |
+| C | Hold | 0 of 2 | 0 | Unexercised |
 
-## Canonical links
+Only **A** completed every check. The zero in C tells you how many signals
+were recorded when nothing ran. Its inspection result is unknown.
 
-- DOI and canonical public record:
-  <https://doi.org/10.5281/zenodo.21818564>
-  (current version: <https://doi.org/10.5281/zenodo.21820059>)
-- Hermes Labs publication index:
-  <https://github.com/hermes-labs-ai/hermes-publications/tree/main/papers/behavioral-canarying>
-- Accessible HTML edition:
-  <https://hermes-labs.ai/research/behavioral-canarying>
-- Hermes Labs hosted PDF:
-  <https://hermes-labs.ai/papers/behavioral-canarying-technical-note-v1.0.1.pdf>
-- Tool that operationalizes this note:
-  [Little Canary](https://github.com/hermes-labs-ai/little-canary) is the
-  open-source reference implementation of the architecture described here.
+The classroom rule admits an allowed record with complete coverage and zero
+observed signals. In the `experiment` line, set B’s `completed` to `2` and
+rerun the cell. B now passes. Change `signals` to `1` and it fails again.
+These counts illustrate a policy over three examples. They cannot estimate
+a detector’s accuracy.
 
-## Files
+## Read a Little Canary verdict
 
-- `behavioral-canarying-technical-note-v1.0.1.pdf` — the canonical Version
-  1.0.1 PDF: an exact copy of the file in Zenodo record `21820059`
-  (621,609 bytes).
-- `behavioral-canarying-technical-note-v1.0.2-preview.pdf` — an unreleased
-  correction preview of Version 1.0.1, not a Zenodo release. See
-  [Correction preview](#correction-preview).
-- `metadata.json` — portable Schema.org `ScholarlyArticle` metadata.
-- `CITATION.cff` / `CITATION.bib` — machine-readable citation (this folder).
-- `LICENSE.md` — CC BY 4.0 terms (this folder).
-- `codemeta.json`, `.zenodo.json`, `llms.txt` — this folder.
-- `SHA256SUMS` — SHA-256 checksums for both PDFs and the main package files.
+[Little Canary](https://github.com/hermes-labs-ai/little-canary) exposes a
+model with no application tools or credentials to untrusted input before a
+privileged agent acts. The analyzer uses the probe’s response as evidence.
+The design gives that response no execution path or authority over the agent.
+
+In the [Python API described by the paper (0.3.3)](https://github.com/hermes-labs-ai/little-canary/tree/v0.3.3#python-api),
+a failed probe under a fail-open policy can return `safe=True` alongside
+`degraded=True` and `canary_status="failed"`. The `canary_risk_score` is
+`None` (JSON `null`). A measured score requires both `canary_status` and
+`analysis_status` to be `exercised`. The
+[coverage contract](https://hermes-labs.ai/research/behavioral-canarying#sec-3)
+explains why an allowed route alone cannot establish a clean result.
+
+The note credits Sibylline Software’s canary-agent design as prior work.
+It documents implementation behavior and makes no claim of universal
+detection, formal security, novelty of the general approach, or aggregate
+detection or false-positive rates. Historical benchmarks support regression
+work only.
+
+## Cite the note
+
+Rolando Bosch (2026). *Behavioral Canarying for Prompt Injection: Powerless
+Model Probes with Explicit Coverage Semantics*. Technical note, version
+1.0.1. Zenodo. [10.5281/zenodo.21820059](https://doi.org/10.5281/zenodo.21820059).
+
+[BibTeX](CITATION.bib) · [Citation File Format](CITATION.cff) ·
+[All versions](https://doi.org/10.5281/zenodo.21818564) ·
+[Publication index and Spanish summary](https://github.com/hermes-labs-ai/hermes-publications/tree/main/papers/behavioral-canarying)
+
+## Verify the archive
+
+The [archived PDF](behavioral-canarying-technical-note-v1.0.1.pdf) matches
+the 621,609-byte Zenodo deposit. A [hosted PDF](https://hermes-labs.ai/papers/behavioral-canarying-technical-note-v1.0.1.pdf)
+is also available. The [correction preview](#correction-preview) is
+unreleased. Cite version 1.0.1. From the repository root, run
+`shasum -a 256 -c SHA256SUMS` to verify both PDFs and the other files in the
+[checksum manifest](SHA256SUMS).
+
+[Sources](SOURCES.md) · [Article metadata](metadata.json) ·
+[CodeMeta](codemeta.json) · [Zenodo metadata](.zenodo.json) ·
+[Machine-readable guide](llms.txt) · [CC BY 4.0](LICENSE.md)
 
 ## Correction preview
 
 **1.0.2-preview, 2026-12-15 (UTC). Not a Zenodo release.**
-`behavioral-canarying-technical-note-v1.0.2-preview.pdf` is an unreleased
+[The preview PDF](behavioral-canarying-technical-note-v1.0.2-preview.pdf) is an unreleased
 correction preview of Version 1.0.1. It has no DOI of its own and does not
 replace Version 1.0.1. Version 1.0.1 remains the canonical version, and its
 PDF, DOIs (concept 10.5281/zenodo.21818564, version
-10.5281/zenodo.21820059), citation metadata and 2026-08-06 publication date
-are unchanged. Cite Version 1.0.1.
+10.5281/zenodo.21820059), and 2026-08-06 publication date are unchanged. Cite Version 1.0.1.
 
 Version 1.0.1 was built from Version 1.0
 (<https://doi.org/10.5281/zenodo.21818565>) by keeping three of its seven
@@ -111,18 +129,3 @@ them.
 | Version 1.0.1, canonical (Zenodo and this repository) | `971141ba281f8537f5fa24e1906be4a1380a739de9cb75a62ccb0d2c538a68f7` |
 | Version 1.0, source of the restored text (Zenodo) | `e773bb35740c458adcf912dc3a3c272f78ea849c2bad6a42463667f9467470f5` |
 | 1.0.2-preview (this repository only) | `09f7147286cb3ef9b4d09a0f0658ff9e1d85e1664d979a84c9db65d4342c0a19` |
-
-## Evidence boundary
-
-This note documents implementation evidence (state fields, verdict semantics,
-failure-mode handling) and names the closest located prior art (Sibylline
-Software's canary-agent design) rather than claiming novelty over it. It
-reports no numeric detection or false-positive rate for the current release;
-historical benchmark artifacts are retained for regression work but are not
-represented as a performance certificate.
-
-## License
-
-The paper text, this README, and the citation/metadata files in this
-repository are licensed under CC BY 4.0, consistent with the Zenodo deposit.
-See `LICENSE.md`.

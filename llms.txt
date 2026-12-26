@@ -1,18 +1,17 @@
 # Behavioral Canarying for Prompt Injection
 
-Archival repository for a Hermes Labs Zenodo technical note. Read the paper
-at https://hermes-labs.ai/research/behavioral-canarying or cite the DOI
-directly.
+> Little Canary records the routing decision separately from inspection coverage.
+> A failed probe can leave a request allowed with no measured risk score.
 
-## What this is
+## Teaching example
 
-A pre-execution prompt-injection sensing architecture: untrusted input is
-deliberately exposed to a powerless language-model probe, and its response is
-examined for evidence of behavioral compromise before an authority-bearing
-agent acts. The central contribution is an evidence-preserving interface that
-separates routing disposition from inspection coverage, so a fail-open route
-taken because inspection failed can never be conflated with a route taken
-because inspection ran and found nothing.
+Two of three fictional records are allowed. Only one completes every check.
+The classroom rule admits that one record. The notebook uses no live detector
+and offers no estimate of production performance.
+
+- [Open in Colab](https://colab.research.google.com/github/hermes-labs-ai/research-playground/blob/22a00128633538ecdbf8b2bd55e046de1e836013/notebooks/canary.ipynb) and select Runtime → Run all.
+- [Read the notebook on GitHub](https://github.com/hermes-labs-ai/research-playground/blob/22a00128633538ecdbf8b2bd55e046de1e836013/notebooks/canary.ipynb).
+- [Reference software in the paper, Little Canary 0.3.3](https://github.com/hermes-labs-ai/little-canary/tree/v0.3.3#python-api).
 
 ## Canonical identity
 
@@ -24,7 +23,10 @@ because inspection ran and found nothing.
 - Canonical HTML edition: https://hermes-labs.ai/research/behavioral-canarying
 - Hosted PDF: https://hermes-labs.ai/papers/behavioral-canarying-technical-note-v1.0.1.pdf
 - Publication index entry: https://github.com/hermes-labs-ai/hermes-publications/tree/main/papers/behavioral-canarying
-- Tool that operationalizes this note: https://github.com/hermes-labs-ai/little-canary
+- Software repository: https://github.com/hermes-labs-ai/little-canary
+
+Version 1.0.2-preview is an unreleased correction with no DOI. Cite 1.0.1.
+See README.md for the preview changes and SHA256SUMS for both PDFs.
 
 ## Evidence boundary
 
@@ -32,8 +34,8 @@ This note does not claim universal detection, formal security, aggregate
 accuracy for the current release, or invention of the general
 sacrificial-canary concept. It names the closest located prior art
 (Sibylline Software's canary-agent design) rather than claiming novelty over
-it, and reports no numeric detection or false-positive rate for the current
-release.
+it, and reports no numeric detection or false-positive rate for the
+reference release.
 
 ## Not affiliated
 
@@ -42,8 +44,8 @@ line, or the unrelated `hermes-agent` project.
 
 ## Citation
 
-See CITATION.cff in this repository, or:
+For the published byline, use the preferred citation in CITATION.cff.
 
 Bosch, R. (2026). Behavioral Canarying for Prompt Injection: Powerless Model
 Probes with Explicit Coverage Semantics (Version 1.0.1). Zenodo.
-https://doi.org/10.5281/zenodo.21818564
+https://doi.org/10.5281/zenodo.21820059
